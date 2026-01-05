@@ -1,0 +1,97 @@
+<!DOCTYPE html5>
+<html>
+    <head>
+        <title>Torus texture</title>
+<style>
+    body {background-color: rgb(33, 56, 83); display:flex; flex-direction: column; align-items: center; justify-content: right;}
+    canvas {border: 1px solid #356;}
+
+        .instruction_text_headline {
+        color: rgb(130, 187, 233);
+        font-size: 15px;
+        text-align: left;
+        }
+
+        .instruction_p {
+        font-weight: normal;  
+        }
+</style>
+         <script src="ext/gl-matrix.js"></script>
+        <script src="GVT_Src_vertexData_torus.js"></script>
+        <script src="main.js"></script>
+        <script type="x-shader/x-vertex" id="vertexshader">
+            attribute vec3 aPosition;
+            attribute vec2 aTexCoord;
+
+            uniform mat4 uMVP;
+
+            varying vec2 vTexCoord;
+
+            void main() {
+            vTexCoord = aTexCoord;
+            gl_Position = uMVP * vec4(aPosition, 1.0);
+            }
+
+        </script>
+        <script type="x-shader/x-fragment" id="fragmentshader">
+        precision mediump float;
+
+        varying vec2 vTexCoord;
+
+        uniform sampler2D uTexture;
+        uniform bool uUseProcedural;
+
+        void main() {
+
+            if (uUseProcedural) {
+                // PROZEDURALE TEXTUR
+                // Farbverlauf aus UV-Koordinaten
+               float v = sin(vTexCoord.x * 6.28318); // 2π
+                float c = 0.5 + 0.5 * v;
+                 gl_FragColor = vec4(c, 0.4, 0.7, 1.0);
+            } else {
+                // BILDTEXTUR
+                gl_FragColor = texture2D(uTexture, vTexCoord);
+            }
+        }
+        </script>
+    </head>
+    <body onload="app.start()">
+
+        <h1 style="color:white; font-size: 46px;">
+    Torus Texture 큰 쇠시리
+   <p style="color:white; font-size: 16px; text-align: left;">
+    Aufgabenstellung: Texturieren Sie einen Torus mit einer Bildtextur. Dazu müssen zu den Geometriedaten    
+    <br>
+    des Torus zunächst Texturkoordinaten hinzugefügt werden.
+    
+    <br> <br>
+    Erweiterungen:  Entwerfen und realisieren Sie eine prozedurale Textur für den Torus. 
+    <br>
+    Bitte verlinken Sie die Erweiterungen auf der Abgabeseite oder stellen Sie alles zusammen dar. 
+    <br>
+    Bei Schaltern/Buttons sollte man auch wieder zurückschalten können.
+    <br>
+    <br>
+    Interaktion: Bewegung der Kamera, wie bisher, über die Pfeiltasten (oder über die Tasten WASD).
+    <br>
+    <br>
+
+    <div id="ui">
+    <button id="toggleTexture"style="height: 80px; width:160px; text-align:center; font-size: 22px; padding: 10px 15px;">Textur wechseln</button>
+     </div>
+
+   <p style="color: white; font-size: 20px; text-align: left;">Press key <span style="color: rgb(221, 105, 186);">W, S, A </span> or <span style="color: rgb(221, 105, 186);">D</span>  to rotate the camera manually up and down around the x- and y-axis.
+    <br> 
+    Press key <span style="color: rgb(221, 105, 186);">↑ Up</span> or <span style="color: rgb(221, 105, 186);">↓ Down</span> to zoom in or out. 
+   </p>
+    <canvas id="canvas" width="900" height="800"></canvas>
+      <div class="instruction_text_headline">
+ <h3 style="color: white; font-size: 15px; text-align: left; margin-top: 35px;">Material Sources and Documentation</h3>
+
+  <p class="instruction_p" >JS-, HTML-IDE: Visual Studio Code; Graphical Visualisation Technologies (BHT MIM 20 W25), EA9 - HS-Emden-Leer </p>
+  <p class="instruction_p" >The texture of the torus is AI-generated with ChatGPT (1024x1024 "Universe Image with stars and galaxies"). </p>
+  <p class="instruction_p">Note: I used the torus and the gl.matrix from the example program from the TFM learning units (11) and (14.9) <a href="https://vfhgvt.eduloop.de/loop/TFM_-_Transformationen_und_Bewegung" target="_blank">Loop GVT - Graphical Visualisation Technologies</a>.</p>
+    </div>
+
+</html>
